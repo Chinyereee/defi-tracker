@@ -49,7 +49,10 @@ export function AllocationChart({ byChain, totalUsd }: Props) {
                   borderRadius: '8px',
                   color: '#fff',
                 }}
-                formatter={(v: number | undefined) => (v == null ? '$0' : fmtUsd(v))}
+                formatter={(v) => {
+                  const n = typeof v === 'number' ? v : Number(v);
+                  return Number.isFinite(n) ? fmtUsd(n) : '$0';
+                }}
               />
             </PieChart>
           </ResponsiveContainer>
